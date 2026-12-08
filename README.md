@@ -4,6 +4,12 @@ A full-stack personal finance application for recording income and expenses, man
 
 [Live application](https://fintrack-expense-management.vercel.app) · [Interactive API documentation](https://fintrack-expense-management-s9kr.onrender.com/docs) · [GitHub Actions](https://github.com/ayush-barot/fintrack-expense-management/actions)
 
+## Application preview
+
+![FinTrack dashboard showing sample income, expenses and savings](dashboard.png)
+
+*Live dashboard — sample financial data in dark mode.*
+
 ## Features
 
 - Secure registration and login using JWT and Argon2 password hashing.
@@ -119,6 +125,10 @@ flowchart LR
 
 Users can initialize three income and eight expense categories, create their own, and rename or delete unused categories. Categories referenced by financial records cannot be deleted; category type cannot be changed.
 
+![FinTrack category management](categories.png)
+
+*Default income categories in the live application (detail view).*
+
 ### 4. Transaction management
 
 ```mermaid
@@ -134,6 +144,10 @@ flowchart TD
 ```
 
 Transactions support creation, retrieval, editing, deletion, filtering by date/type/category and pagination. Only the owner can read or modify a transaction. Financial summaries and budget calculations reflect saved changes on subsequent requests.
+
+![FinTrack transaction history and entry form](transactions.png)
+
+*Transaction creation and history with date and type filters.*
 
 ### 5. Financial analytics
 
@@ -186,6 +200,10 @@ Budgets compare spending with the configured monthly limit and alert threshold (
 | Rent | INR 12,000 | INR 15,000 | 80% | Warning |
 | Shopping | INR 4,500 | INR 4,000 | 112.50% | Exceeded |
 
+![FinTrack monthly budget cards and overspending alerts](budgets.png)
+
+*Monthly budget monitoring with sample warning and exceeded states.*
+
 ### 7. CSV import and reporting
 
 ```mermaid
@@ -202,6 +220,10 @@ flowchart TD
 ```
 
 Import accepts up to 1,000 rows with existing categories and commits the file atomically. Re-importing the same file can create duplicates. Exports support date filtering and spreadsheet formula protection for user-controlled text. Transaction exports are capped at 10,000 rows.
+
+![FinTrack CSV reports and import interface](reports.png)
+
+*Date-range report export and CSV import interface.*
 
 ### 8. Testing and deployment workflow
 
