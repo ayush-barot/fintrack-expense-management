@@ -11,12 +11,13 @@ test("register, initialize categories, record expense and see budget warning", a
  await page.getByRole("button",{name:"Add default categories"}).click();
  await expect(page.getByText("Food",{exact:true})).toBeVisible();
  await page.getByRole("navigation").getByRole("button",{name:"Budgets",exact:true}).click();
- await page.getByLabel("Expense category").selectOption({label:"Food"});
+ await page.getByTestId("budget-category").selectOption({label:"Food"});
  await page.getByLabel("Monthly limit (₹)").fill("100");
  await page.getByRole("button",{name:"Save budget"}).click();
  await expect(page.getByText("on track",{exact:true})).toBeVisible();
  await page.getByRole("navigation").getByRole("button",{name:"Transactions",exact:true}).click();
- await page.getByLabel("Category",{exact:true}).selectOption({label:"Food"});
+ await expect(page.getByRole("heading",{name:"Transactions",exact:true})).toBeVisible();
+ await page.getByTestId("transaction-category").selectOption({label:"Food"});
  await page.getByLabel("Amount (₹)").fill("80");
  await page.getByLabel("Description").fill("Browser test expense");
  await page.getByRole("button",{name:"Add transaction",exact:true}).click();
