@@ -11,3 +11,10 @@ export type Budget={id:number;category_id:number;category_name:string;month:stri
 export type Summary={income:string;expenses:string;balance:string;transaction_count:number};
 export type Monthly=Summary&{month:string};
 export type Breakdown={category_id:number;category:string;amount:string;percentage:string;transaction_count:number};
+
+export async function downloadCsv(path:string,token:string,filename:string){
+ const res=await fetch(base+path,{headers:{Authorization:"Bearer "+token}});
+ if(!res.ok){if(res.status===401)window.dispatchEvent(new Event("fintrack-expired"));const body=await res.json().catch(()=>({}));throw new Error(typeof body.detail==="string"?body.detail:"Download failed");}
+ const url=URL.createObjectURL(await res.blob());
+ const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}

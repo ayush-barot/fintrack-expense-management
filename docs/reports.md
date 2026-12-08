@@ -1,0 +1,3 @@
+# CSV reports
+
+Three authenticated endpoints: POST /api/reports/transactions/import, GET /api/reports/transactions/export, GET /api/reports/summary/export. The Reports page connects to all three and provides a downloadable template. Import uses JSON containing CSV text, limited to 1 MB of characters and 1,000 data rows. Categories must already exist and match exact names/types. Import is atomic; repeated imports create duplicate transactions. Export supports date filters and limits transaction exports to 10,000 rows. User-controlled text that could be interpreted as a spreadsheet formula is prefixed with an apostrophe; such text may require adjustment before re-import. Tests added; execution pending.
