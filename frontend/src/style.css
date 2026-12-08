@@ -8,3 +8,5 @@ progress::-webkit-progress-value{background:var(--bar);border-radius:20px}
 progress::-moz-progress-bar{background:var(--bar);border-radius:20px}
 .status.warning{color:#b58012}
 :root[data-theme=dark] .status.warning{color:#f1c45c}
+
+.budget-meter{height:10px;border-radius:20px;background:var(--line);overflow:hidden;margin:10px 0;--budget-fill:#0da67c}.budget-meter>span{display:block;height:100%;border-radius:20px;background:var(--budget-fill)}.budget-meter.warning{--budget-fill:#eab308}.budget-meter.exceeded,.budget-meter.limit_reached{--budget-fill:#dc2626}.status{font-weight:600}.status.warning{color:#a16207}:root[data-theme=dark] .status.warning{color:#facc15}.status.exceeded,.status.limit_reached{color:#b91c1c}:root[data-theme=dark] .status.exceeded,:root[data-theme=dark] .status.limit_reached{color:#f87171}
