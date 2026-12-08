@@ -1,4 +1,6 @@
+import os
 from fastapi import FastAPI, Depends, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
@@ -9,12 +11,11 @@ from app.categories import router as categories_router
 from app.budgets import router as budgets_router
 from app.analytics import router as analytics_router
 
-app = FastAPI(title="FinTrack API", version="0.7.0")
-app.include_router(auth_router)
-app.include_router(transactions_router)
-app.include_router(categories_router)
-app.include_router(budgets_router)
-app.include_router(analytics_router)
+app = FastAPI(title="FinTrack API", version="0.8.0")
+origins = [origin.strip() for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if origin.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET","POST","PUT","DELETE","OPTIONS"], allow_headers=["Authorization","Content-Type"])
+for router in (auth_router, transactions_router, categories_router, budgets_router, analytics_router):
+    app.include_router(router)
 
 @app.get("/health")
 def health():
