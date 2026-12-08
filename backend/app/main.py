@@ -6,11 +6,13 @@ from app.database import get_db
 from app.auth import router as auth_router
 from app.transactions import router as transactions_router
 from app.categories import router as categories_router
+from app.budgets import router as budgets_router
 
-app = FastAPI(title="FinTrack API", version="0.5.0")
+app = FastAPI(title="FinTrack API", version="0.6.0")
 app.include_router(auth_router)
 app.include_router(transactions_router)
 app.include_router(categories_router)
+app.include_router(budgets_router)
 
 @app.get("/health")
 def health():
