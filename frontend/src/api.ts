@@ -1,4 +1,4 @@
-const base = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
+const base = import.meta.env.PROD ? "" : (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
 export async function api<T>(path:string, token:string="", method="GET", data?:unknown):Promise<T>{
  const res=await fetch(base+path,{method,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},...(data===undefined?{}:{body:JSON.stringify(data)})});
  if(!res.ok){if(res.status===401&&token)window.dispatchEvent(new Event("fintrack-expired"));const body=await res.json().catch(()=>({}));throw new Error(typeof body.detail==="string"?body.detail:res.status===422?"Please check the entered values.":"Request failed ("+res.status+")");}
