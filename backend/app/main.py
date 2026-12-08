@@ -4,9 +4,11 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from app.database import get_db
 from app.auth import router as auth_router
+from app.transactions import router as transactions_router
 
-app = FastAPI(title="FinTrack API", version="0.3.0")
+app = FastAPI(title="FinTrack API", version="0.4.0")
 app.include_router(auth_router)
+app.include_router(transactions_router)
 
 @app.get("/health")
 def health():
