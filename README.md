@@ -167,16 +167,9 @@ Pandas groups transaction records using integer minor units to preserve precisio
 
 **Illustrative verified sample:** eight transactions, INR 80,000 income, INR 30,000 expenses and INR 50,000 net savings.
 
-```mermaid
-pie showData
-    title Sample expense distribution (INR)
-    "Rent" : 12000
-    "Food" : 5500
-    "Shopping" : 4500
-    "Travel" : 3000
-    "Bills" : 2500
-    "Entertainment" : 2500
-```
+![Green and red candlestick-style transaction balance chart](docs/transaction-balance.svg)
+
+*Green candles increase cumulative balance (income); red candles decrease it (expenses). The sample amounts are unchanged, with an illustrative transaction order. This is a cash-flow visualization, not a stock-price or OHLC chart.*
 
 ### 6. Budget management and alerts
 
