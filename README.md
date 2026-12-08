@@ -1,30 +1,89 @@
-# FinTrack
+# FinTrack — Personal Expense & Budget Management System
 
-Personal expense and budget management system.
+A full-stack personal finance application for recording income and expenses, managing monthly budgets and understanding spending patterns through financial analytics.
 
-**Status:** Initial frontend/backend scaffold, PostgreSQL schema, Alembic migrations and authentication API implemented. Finance APIs and full frontend are pending. Runtime tests have not yet been verified.
+[Live application](https://fintrack-expense-management.vercel.app) · [Interactive API documentation](https://fintrack-expense-management-s9kr.onrender.com/docs) · [GitHub Actions](https://github.com/ayush-barot/fintrack-expense-management/actions)
 
-## Local setup
-Copy `.env.example` to `.env`. Set a URL-safe database password and a random JWT secret (generate with `python -c "import secrets; print(secrets.token_hex(32))"`). Run `docker compose up --build`. Migrations run automatically.
+## Features
 
-- Frontend: http://localhost:5173
-- API docs: http://localhost:8000/docs
-- Liveness: http://localhost:8000/health
-- Readiness: http://localhost:8000/ready
+- Secure registration and login using JWT and Argon2 password hashing.
+- Income and expense transaction CRUD, date/type filters and pagination.
+- Eleven default categories and custom category management.
+- Category-based monthly budgets with configurable thresholds and overspending alerts.
+- Pandas-powered summaries, monthly comparisons and category breakdowns.
+- CSV transaction imports (up to 1,000 rows), transaction exports (up to 10,000 rows) and summary reports.
+- Responsive React dashboard with light and dark themes.
 
-## Authentication
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | /api/auth/register | Create account |
-| POST | /api/auth/login | Get 30-minute bearer token |
-| GET | /api/auth/me | Authenticated user profile |
+## Technology stack
 
-Passwords use Argon2 hashing. JWTs are signed and validated for issuer, audience and expiration. Send access tokens as `Authorization: Bearer <token>`.
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, CSS |
+| Backend | Python, FastAPI, Pydantic, Pandas |
+| Database | PostgreSQL, SQLAlchemy, Alembic |
+| Security | JWT, Argon2, authenticated user-scoped queries |
+| Testing | Pytest, Playwright, GitHub Actions |
+| Deployment | Docker, Vercel, Render, Neon |
 
-## Data model
-Users own income/expense categories, transactions and monthly budgets. Exact decimal amounts and composite foreign keys protect financial data integrity. Default budget alert threshold is 80%.
+## Architecture
 
-## Tests
-From the backend directory with dependencies installed, run `python -m pytest`. Authentication tests use an isolated SQLite user table; PostgreSQL integration testing is still required.
+```mermaid
+flowchart LR
+  U[Browser] --> V[Vercel React frontend]
+  V -->|Same-origin API proxy| R[Render FastAPI]
+  R --> N[(Neon PostgreSQL)]
+  G[GitHub] --> C[GitHub Actions CI]
+  G --> V
+```
 
-Never commit real credentials.
+The API uses four relational domain models (users, categories, transactions and budgets) with decimal financial amounts and ownership constraints. There are 28 application routes including two health checks.
+
+## API reference
+
+| Route prefix | Methods / features |
+| --- | --- |
+| /api/auth | Register, login, current profile |
+| /api/transactions | Create, list, read, replace, delete |
+| /api/categories | List, create, initialize defaults, read, rename, delete |
+| /api/budgets | Create, list, alerts, read, replace, delete |
+| /api/analytics | Summary, monthly trends, category breakdown |
+| /api/reports | CSV import, transaction export, summary export |
+| /health, /ready | Liveness and database readiness |
+
+Protected routes require a bearer token. See [live Swagger documentation](https://fintrack-expense-management-s9kr.onrender.com/docs) for request schemas and response formats.
+
+## Run locally
+
+Prerequisites: Docker and Docker Compose.
+
+1. Clone this repository.
+2. Copy .env.example to .env. Set a URL-safe database password and generate a random JWT secret with at least 32 characters (for example using Python secrets.token_hex(32)).
+3. Run `docker compose up --build`.
+4. Open the frontend on local port 5173 and Swagger UI on local port 8000 at /docs.
+
+Register a new account and initialize default categories from the Categories page before recording transactions. Never commit real credentials.
+
+## Testing
+
+Backend Pytest and PostgreSQL integration jobs passed in CI run 48149542588. The initial Playwright job failed at browser installation because its pinned version did not support the runner OS; the workflow now pins Ubuntu 24.04 and awaits fresh results.
+
+Live manual checks confirmed dashboard totals, transaction creation, default categories, budget warnings and overspending, and report download using sample data. CSV import and full browser regression remain to be verified.
+
+## Documentation
+
+- [Transactions](docs/transactions.md)
+- [Categories](docs/categories.md)
+- [Budgets](docs/budgets.md)
+- [Analytics](docs/analytics.md)
+- [Frontend](docs/frontend.md)
+- [CSV reports](docs/reports.md)
+- [Testing](docs/testing.md)
+- [Deployment](docs/deployment.md)
+
+## Deployment notes
+
+The frontend is hosted on Vercel, the Dockerized API on Render, and PostgreSQL on Neon. Render's free instance can sleep when inactive; the first request may take longer. Financial amounts are displayed in INR; this application does not connect to bank accounts or perform currency conversion.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
