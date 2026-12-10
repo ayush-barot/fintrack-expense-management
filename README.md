@@ -8,7 +8,7 @@ A full-stack personal finance application for recording income and expenses, man
 
 ![FinTrack dashboard showing sample income, expenses and savings](dashboard.png)
 
-*Live dashboard — sample financial data in dark mode.*
+*Updated blue-and-white dashboard — sample financial data in light mode.*
 
 ## Features
 
@@ -18,7 +18,7 @@ A full-stack personal finance application for recording income and expenses, man
 - Category-based monthly budgets with configurable thresholds and overspending alerts.
 - Pandas-powered summaries, monthly comparisons and category breakdowns.
 - CSV transaction imports (up to 1,000 rows), transaction exports (up to 10,000 rows) and summary reports.
-- Responsive React dashboard with light and dark themes.
+- Responsive blue-and-white React dashboard with horizontal navigation, light/dark themes, monthly trend and transaction balance charts, expense breakdown and recent transactions.
 
 ## Technology stack
 
@@ -127,7 +127,7 @@ Users can initialize three income and eight expense categories, create their own
 
 ![FinTrack category management](categories.png)
 
-*Default income categories in the live application (detail view).*
+*Default income and expense categories in the redesigned interface.*
 
 ### 4. Transaction management
 
@@ -145,9 +145,9 @@ flowchart TD
 
 Transactions support creation, retrieval, editing, deletion, filtering by date/type/category and pagination. Only the owner can read or modify a transaction. Financial summaries and budget calculations reflect saved changes on subsequent requests.
 
-![FinTrack transaction history and entry form](transactions.png)
+![FinTrack transaction history](transactions.png)
 
-*Transaction creation and history with date and type filters.*
+*Transaction history with date and type filters, signed amounts and edit/delete controls.*
 
 ### 5. Financial analytics
 
@@ -171,6 +171,10 @@ Pandas groups transaction records using integer minor units to preserve precisio
 
 *Green candles increase cumulative balance (income); red candles decrease it (expenses). The sample amounts are unchanged, with an illustrative transaction order. This is a cash-flow visualization, not a stock-price or OHLC chart.*
 
+![FinTrack dashboard with green and red transaction candles](candlestick.png)
+
+*Actual application view showing the transaction balance chart, expense breakdown, budget alerts and latest transactions. Candles represent the cumulative balance of displayed transactions, starting at zero.*
+
 ### 6. Budget management and alerts
 
 ```mermaid
@@ -189,13 +193,14 @@ Budgets compare spending with the configured monthly limit and alert threshold (
 
 | Tested category | Spending | Budget | Usage | Status |
 | --- | ---: | ---: | ---: | --- |
+| Travel | INR 3,000 | INR 6,000 | 50% | On track |
 | Food | INR 5,500 | INR 6,000 | 91.67% | Warning |
 | Rent | INR 12,000 | INR 15,000 | 80% | Warning |
 | Shopping | INR 4,500 | INR 4,000 | 112.50% | Exceeded |
 
 ![FinTrack monthly budget cards and overspending alerts](budgets.png)
 
-*Monthly budget monitoring with sample warning and exceeded states.*
+*Monthly budget monitoring: green on track, yellow warning, red exceeded.*
 
 ### 7. CSV import and reporting
 
@@ -262,9 +267,9 @@ Register a new account and initialize default categories from the Categories pag
 
 ## Testing
 
-Backend Pytest and PostgreSQL integration jobs passed in CI run 48149542588. The initial Playwright job failed during browser installation on the runner OS. After pinning Ubuntu 24.04, CI run 48153050044 passed the backend job but failed at the browser test execution step. Full browser regression is not yet passing.
+Both backend and browser jobs passed in [CI run #11](https://github.com/ayush-barot/fintrack-expense-management/actions/runs/48621995896) after the dashboard redesign. The workflow covers Pytest, PostgreSQL migrations, the TypeScript build and Playwright browser regression, including registration, transaction creation, budget alerts and CSV import/export.
 
-Live manual checks confirmed dashboard totals, transaction creation, default categories, budget warnings and overspending, and report download using sample data. CSV import and full browser regression remain to be verified.
+Manual checks with eight sample transactions confirmed INR 80,000 income, INR 30,000 expenses and INR 50,000 net savings, along with the redesigned dashboard, candlestick-style balance visualization, four budgets and summary report download. Screenshots above show sample data, not real account balances.
 
 ## Documentation
 
